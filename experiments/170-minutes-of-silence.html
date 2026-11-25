@@ -24,14 +24,18 @@
 <div class="colophon"><span class="stamp">NOT A TRANSCRIPT</span>This page changes the instrument: no simulated voices, no winning pulse. Reconvening rearranges the same sparse testimony; the omissions remain in the record.</div>
 </main>
 <script>
+const times=[...document.querySelectorAll('.minutes .time')];
 const entries=[...document.querySelectorAll('.minutes .entry')];
 const status=document.getElementById('status');
 let session=1;
 document.getElementById('reconvene').addEventListener('click',()=>{
   session++;
   const shift=session%entries.length;
-  const ordered=[...entries.slice(shift),...entries.slice(0,shift)];
-  ordered.forEach((entry,index)=>entry.style.order=index);
+  const order=Array.from({length:entries.length},(_,i)=>(i+shift)%entries.length);
+  order.forEach((sourceIndex,slot)=>{
+    times[sourceIndex].style.order=slot;
+    entries[sourceIndex].style.order=slot;
+  });
   document.getElementById('session').textContent=String(session).padStart(2,'0');
   status.textContent=session%2?'the record has been reordered':'the first silence has moved';
 });
