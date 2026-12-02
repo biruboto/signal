@@ -1,43 +1,84 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Minutes of Silence</title>
 <style>
-:root{color-scheme:light;--paper:#e8e4d7;--ink:#24231f;--red:#a14935;--rule:#aaa697}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}.sheet{max-width:900px;margin:0 auto;padding:8vh 8vw 12vh}.eyebrow,.folio,button{font:11px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.eyebrow{color:var(--red)}h1{font-size:clamp(42px,8vw,88px);font-weight:400;line-height:.95;letter-spacing:-.055em;max-width:650px;margin:28px 0 22px}.dek{font-size:19px;max-width:520px;color:#555248}.rule{border:0;border-top:1px solid var(--rule);margin:42px 0 24px}.folio{display:flex;justify-content:space-between;color:#6f6a5f}.minutes{display:grid;grid-template-columns:100px 1fr;gap:0 24px;margin-top:30px}.time,.entry{border-top:1px solid var(--rule);padding:15px 0}.time{font:12px ui-monospace,monospace;color:var(--red);padding-top:19px}.entry{min-height:74px}.entry strong{font-weight:400;font-style:italic}.silence{color:#817c70}.controls{margin-top:35px;display:flex;align-items:center;gap:18px;color:#6f6a5f;font:12px ui-monospace,monospace}button{background:none;border:1px solid var(--ink);color:var(--ink);padding:10px 13px;cursor:pointer}button:hover,button:focus-visible{background:var(--ink);color:var(--paper)}.colophon{max-width:470px;color:#6f6a5f;font-size:14px;margin-top:65px}.stamp{float:right;color:var(--red);font:11px ui-monospace,monospace;transform:rotate(-7deg);border:1px solid var(--red);padding:8px 11px;margin:0 0 10px 15px}@media(max-width:520px){.sheet{padding:7vh 7vw}.minutes{grid-template-columns:65px 1fr;gap:0 13px}.folio{font-size:9px}}
+:root {
+  color-scheme: light;
+  --paper: #e8e4d7;
+  --ink: #24231f;
+  --red: #943f2e;
+  --rule: #aaa697;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Georgia, "Times New Roman", serif; }
+.sheet { max-width: 900px; margin: 0 auto; padding: 8vh 8vw 12vh; }
+.eyebrow, .folio, button { font: 11px/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow { color: var(--red); }
+h1 { font-size: clamp(42px, 8vw, 88px); font-weight: 400; line-height: .95; letter-spacing: -.055em; max-width: 650px; margin: 28px 0 22px; }
+.dek { font-size: 19px; max-width: 520px; color: #555248; }
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 42px 0 24px; }
+.folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; color: #5e5a50; }
+.minutes { margin: 30px 0 0; }
+.minute { display: grid; grid-template-columns: 100px 1fr; gap: 24px; border-top: 1px solid var(--rule); min-height: 74px; }
+.minute:nth-child(2) { min-height: 116px; }
+.time { font: 12px ui-monospace, monospace; color: var(--red); padding-top: 19px; }
+.entry { margin: 0; padding: 15px 0; }
+.entry strong { font-weight: 400; font-style: italic; }
+.omission, .minute:nth-child(2) .testimony { display: none; }
+.minute:nth-child(2) .omission {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.controls { margin-top: 35px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; color: #5e5a50; font: 12px/1.4 ui-monospace, monospace; }
+button { background: none; border: 1px solid var(--ink); color: var(--ink); padding: 10px 13px; cursor: pointer; }
+button:hover, button:focus-visible { background: var(--ink); color: var(--paper); }
+.colophon { max-width: 470px; color: #5e5a50; font-size: 14px; margin-top: 65px; }
+.stamp { float: right; color: var(--red); font: 11px ui-monospace, monospace; transform: rotate(-7deg); border: 1px solid var(--red); padding: 8px 11px; margin: 0 0 10px 15px; }
+@media (max-width: 520px) {
+  .sheet { padding: 7vh 7vw; }
+  .minute { grid-template-columns: 52px 1fr; gap: 13px; }
+  .folio { font-size: 9px; }
+}
 </style>
 </head>
-<body><main class="sheet">
-<div class="eyebrow">Office of unresolved intervals · circular 04</div>
-<h1>Minutes of Silence</h1>
-<p class="dek">A record of the moments when several clocks spoke at once, and none could be entered as the official account.</p>
-<hr class="rule"><div class="folio"><span>Session <span id="session">01</span> · reconstructed</span><span>Filed without authority</span></div>
-<section class="minutes" aria-label="Meeting minutes">
-<div class="time">00:07</div><div class="entry">The short clock proposed a beginning. <strong>Noted.</strong></div>
-<div class="time">00:11</div><div class="entry">Two accounts arrived together. The clerk left the line <span class="silence">blank.</span></div>
-<div class="time">00:13</div><div class="entry">A witness remembered the previous minute instead of this one.</div>
-<div class="time">00:19</div><div class="entry">No motion carried. <strong>The pause was entered as duration, not consent.</strong></div>
-<div class="time">00:23</div><div class="entry">The record ends here; the clocks did not.</div>
-</section>
-<div class="controls"><button id="reconvene" type="button">reconvene</button><span id="status" aria-live="polite">one account among several</span></div>
-<div class="colophon"><span class="stamp">NOT A TRANSCRIPT</span>This page changes the instrument: no simulated voices, no winning pulse. Reconvening rearranges the same sparse testimony; the omissions remain in the record.</div>
+<body>
+<main class="sheet">
+  <div class="eyebrow">Office of unresolved intervals · circular 04</div>
+  <h1>Minutes of Silence</h1>
+  <p class="dek">A record of the moments when several clocks spoke at once, and none could be entered as the official account.</p>
+  <hr class="rule">
+  <div class="folio"><span>Session <span id="session">01</span> · reconstructed</span><span>Filed without authority</span></div>
+  <dl class="minutes" aria-label="Meeting minutes">
+    <div class="minute"><dt class="time">00:07</dt><dd class="entry"><span class="testimony">The short clock proposed a beginning. <strong>Noted.</strong></span><span class="omission">No entry.</span></dd></div>
+    <div class="minute"><dt class="time">00:11</dt><dd class="entry"><span class="testimony">Two accounts arrived together. The clerk left a space for both.</span><span class="omission">No entry.</span></dd></div>
+    <div class="minute"><dt class="time">00:13</dt><dd class="entry"><span class="testimony">A witness remembered the previous minute instead of this one.</span><span class="omission">No entry.</span></dd></div>
+    <div class="minute"><dt class="time">00:19</dt><dd class="entry"><span class="testimony">No motion carried. <strong>The pause was entered as duration, not consent.</strong></span><span class="omission">No entry.</span></dd></div>
+    <div class="minute"><dt class="time">00:23</dt><dd class="entry"><span class="testimony">The record ends here; the clocks did not.</span><span class="omission">No entry.</span></dd></div>
+  </dl>
+  <div class="controls"><button id="reconvene" type="button" hidden>reconvene</button><span id="status" role="status"></span></div>
+  <div class="colophon"><span class="stamp">NOT A TRANSCRIPT</span>Each time the record is filed, its second line is left blank. The clerk can move the testimony, but not the blank.</div>
 </main>
 <script>
-const times=[...document.querySelectorAll('.minutes .time')];
-const entries=[...document.querySelectorAll('.minutes .entry')];
-const status=document.getElementById('status');
-let session=1;
-document.getElementById('reconvene').addEventListener('click',()=>{
-  session++;
-  const shift=session%entries.length;
-  const order=Array.from({length:entries.length},(_,i)=>(i+shift)%entries.length);
-  order.forEach((sourceIndex,slot)=>{
-    times[sourceIndex].style.order=slot;
-    entries[sourceIndex].style.order=slot;
-  });
-  document.getElementById('session').textContent=String(session).padStart(2,'0');
-  status.textContent=session%2?'the record has been reordered':'the first silence has moved';
+const minutes = document.querySelector('.minutes');
+const folio = document.getElementById('session');
+const status = document.getElementById('status');
+const reconvene = document.getElementById('reconvene');
+let session = 1;
+reconvene.addEventListener('click', () => {
+  minutes.append(minutes.firstElementChild);
+  folio.textContent = String(++session).padStart(2, '0');
+  const omittedTime = minutes.children[1].querySelector('dt').textContent;
+  status.textContent = `Session ${folio.textContent} filed. No entry at ${omittedTime}.`;
 });
+reconvene.hidden = false;
 </script>
-</body></html>
+</body>
+</html>
