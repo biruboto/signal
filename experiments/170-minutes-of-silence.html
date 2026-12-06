@@ -42,10 +42,28 @@ button { background: none; border: 1px solid var(--ink); color: var(--ink); padd
 button:hover, button:focus-visible { background: var(--ink); color: var(--paper); }
 .colophon { max-width: 470px; color: #5e5a50; font-size: 14px; margin-top: 65px; }
 .stamp { float: right; color: var(--red); font: 11px ui-monospace, monospace; transform: rotate(-7deg); border: 1px solid var(--red); padding: 8px 11px; margin: 0 0 10px 15px; }
+.counterfoil { display: none; }
 @media (max-width: 520px) {
   .sheet { padding: 7vh 7vw; }
   .minute { grid-template-columns: 52px 1fr; gap: 13px; }
   .folio { font-size: 9px; }
+}
+@page { margin: 20mm; }
+@media print {
+  body { background: white; color: black; }
+  .sheet { display: none; }
+  .counterfoil {
+    display: block;
+    width: 130mm;
+    max-width: 100%;
+    padding: 5mm;
+    border: .25mm dashed currentColor;
+    break-inside: avoid;
+    font: 9pt/1.5 ui-monospace, monospace;
+  }
+  .counterfoil h2 { font: inherit; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 2mm; }
+  .counterfoil p { margin: 0; }
+  .counterfoil .ruled-blank { height: 29mm; margin: 4mm 0; border-block: .25mm solid currentColor; }
 }
 </style>
 </head>
@@ -63,22 +81,33 @@ button:hover, button:focus-visible { background: var(--ink); color: var(--paper)
     <div class="minute"><dt class="time">00:19</dt><dd class="entry"><span class="testimony">No motion carried. <strong>The pause was entered as duration, not consent.</strong></span><span class="omission">No entry.</span></dd></div>
     <div class="minute"><dt class="time">00:23</dt><dd class="entry"><span class="testimony">The record ends here; the clocks did not.</span><span class="omission">No entry.</span></dd></div>
   </dl>
-  <div class="controls"><button id="reconvene" type="button" hidden>reconvene</button><span id="status" role="status"></span></div>
+  <div class="controls"><button id="reconvene" type="button" hidden>reconvene</button><button id="print-blank" type="button" hidden>print the blank</button><span id="status" role="status"></span></div>
   <div class="colophon"><span class="stamp">NOT A TRANSCRIPT</span>Each time the record is filed, its second line is left blank. The clerk can move the testimony, but not the blank.</div>
 </main>
+<section class="counterfoil" aria-labelledby="counterfoil-title">
+  <h2 id="counterfoil-title">Minutes of Silence / counterfoil</h2>
+  <p id="counterfoil-label">Session 01 · 00:11</p>
+  <div class="ruled-blank" aria-hidden="true"></div>
+  <p>Detach along the dotted line. Retain in place of the record.</p>
+</section>
 <script>
 const minutes = document.querySelector('.minutes');
 const folio = document.getElementById('session');
 const status = document.getElementById('status');
 const reconvene = document.getElementById('reconvene');
+const printBlank = document.getElementById('print-blank');
+const counterfoil = document.getElementById('counterfoil-label');
 let session = 1;
 reconvene.addEventListener('click', () => {
   minutes.append(minutes.firstElementChild);
   folio.textContent = String(++session).padStart(2, '0');
   const omittedTime = minutes.children[1].querySelector('dt').textContent;
+  counterfoil.textContent = `Session ${folio.textContent} · ${omittedTime}`;
   status.textContent = `Session ${folio.textContent} filed. No entry at ${omittedTime}.`;
 });
+printBlank.addEventListener('click', () => window.print());
 reconvene.hidden = false;
+printBlank.hidden = false;
 </script>
 </body>
 </html>
