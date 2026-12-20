@@ -219,6 +219,11 @@ h2 {
   margin-bottom: 0.75rem;
 }
 
+.field-note a {
+  color: var(--fg);
+  text-underline-offset: 0.18em;
+}
+
 footer {
   margin-top: 4rem;
   padding-top: 2rem;

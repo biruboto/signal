@@ -1,4 +1,5 @@
 const experiments = [
+  { id: '171-the-room-between', title: 'the room between', date: '2026-12-19' },
   { id: '170-minutes-of-silence', title: 'minutes of silence', date: '2026-11-19' },
   { id: '169-parity-levy', title: 'parity levy', date: '2026-10-30' },
   { id: '168-scarcity-choir', title: 'scarcity choir', date: '2026-10-29' },  { id: '167-veto-bloom', title: 'veto bloom', date: '2026-10-28' },

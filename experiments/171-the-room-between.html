@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Room Between</title>
+<style>
+:root { color-scheme: light; --field: #e4edac; --ink: #202718; --rail: #65704c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--field); color: var(--ink); font: 1rem/1.45 system-ui, sans-serif; }
+main { max-width: 84rem; min-height: 100vh; min-height: 100svh; padding: clamp(1.2rem, 5vw, 5rem); margin: auto; display: flex; flex-direction: column; }
+header, footer { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+h1, .index, footer, button { font: 700 .75rem/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .11em; }
+h1, p { margin: 0; }
+.room { margin-block: clamp(1.5rem, 6vh, 5rem); min-height: 15rem; flex: 1; border-block: 1px solid var(--rail); position: relative; }
+.room::before, .room::after { content: ''; position: absolute; width: clamp(.45rem, 1.8vw, 1.3rem); height: 35%; background: var(--ink); top: 32.5%; visibility: hidden; }
+.room::before { left: 0; }
+.room::after { right: 0; }
+.room[data-state="open"]::before, .room[data-state="closed"]::before, .room[data-state="closed"]::after { visibility: visible; }
+.control { margin: 0 0 clamp(1.3rem, 4vh, 3rem); }
+.cue { margin-bottom: 1rem; max-width: 26rem; min-height: 3em; }
+button { color: var(--field); background: var(--ink); border: 1px solid var(--ink); min-height: 44px; min-width: min(15rem, 100%); padding: .6rem .9rem; cursor: pointer; }
+button:hover { color: var(--ink); background: var(--field); }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>The Room Between</h1><p class="index">Signal / 171</p></header>
+  <div class="room" data-state="ready" aria-hidden="true"></div>
+  <div class="control">
+    <p class="cue" id="cue" role="status">Two knocks mark an interval. Listen to what is already there.</p>
+    <button type="button" id="mark" hidden>mark the beginning</button>
+    <noscript><p>Enable JavaScript to place the two marks.</p></noscript>
+  </div>
+  <footer><a href="../">signal archive</a><a href="170-minutes-of-silence.html">from minutes of silence</a></footer>
+</main>
+<script>
+const room = document.querySelector('.room');
+const cue = document.getElementById('cue');
+const mark = document.getElementById('mark');
+const Audio = window.AudioContext || window.webkitAudioContext;
+let audio, knock, boundary = 0;
+
+// The same short, dry sound marks both edges. There is no sound source between them.
+function sound() {
+  audio ??= new Audio();
+  if (!knock) {
+    knock = audio.createBuffer(1, Math.ceil(audio.sampleRate * .14), audio.sampleRate);
+    const samples = knock.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / audio.sampleRate;
+      samples[i] = Math.min(1, t / .0015) * (1 - i / samples.length) * (
+        .34 * Math.sin(2 * Math.PI * 163 * t) * Math.exp(-62 * t) +
+        .18 * Math.sin(2 * Math.PI * 423 * t) * Math.exp(-94 * t) +
+        .1 * Math.sin(2 * Math.PI * 1163 * t) * Math.exp(-210 * t)
+      );
+    }
+  }
+  const place = boundary;
+  const play = () => {
+    if (place !== boundary || audio.state !== 'running') return;
+    const source = audio.createBufferSource();
+    source.buffer = knock;
+    source.connect(audio.destination);
+    source.start();
+  };
+  if (audio.state === 'running') play();
+  else audio.resume().then(play).catch(() => {});
+}
+
+if (!Audio) cue.textContent = 'Two marks bound an interval. Listen to what is already there.';
+mark.addEventListener('click', () => {
+  const opening = room.dataset.state !== 'open';
+  room.dataset.state = opening ? 'open' : 'closed';
+  cue.textContent = opening ? 'Leave it open as long as you like.' : 'The interval is closed. Nothing was recorded.';
+  mark.textContent = opening ? 'mark the end' : 'mark another beginning';
+  boundary++;
+  if (Audio) {
+    // The graphic still works when the browser or device cannot play audio.
+    try { sound(); } catch { /* keep the visual marks */ }
+  }
+});
+mark.hidden = false;
+</script>
+</body>
+</html>
